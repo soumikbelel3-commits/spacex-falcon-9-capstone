@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0915cc7a9f3ae05eb1fb4b31015af592 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.css"/>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_0915cc7a9f3ae05eb1fb4b31015af592" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0915cc7a9f3ae05eb1fb4b31015af592 = L.map(
+                "map_0915cc7a9f3ae05eb1fb4b31015af592",
+                {
+                    center: [32.0, -100.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_0915cc7a9f3ae05eb1fb4b31015af592);
+
+            
+
+        
+    
+            var tile_layer_5edc82ea4be934510f06ba985cf0532d = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_5edc82ea4be934510f06ba985cf0532d.addTo(map_0915cc7a9f3ae05eb1fb4b31015af592);
+        
+    
+            var feature_group_8909d069225f37c0a46432d3cc2e7747 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_9097a09a3f7f9daa2a2f6cbae5942495 = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#173f5f", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f6c85f", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8909d069225f37c0a46432d3cc2e7747);
+        
+    
+        var popup_38dae5e4b189221190babba18ad0643a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1808ee8f93a369da49198c5d8d3ddf80 = $(`<div id="html_1808ee8f93a369da49198c5d8d3ddf80" style="width: 100.0%; height: 100.0%;"><b>CCAFS LC-40</b><br>Launch records: 26<br>Successful landings: 7/26</div>`)[0];
+                popup_38dae5e4b189221190babba18ad0643a.setContent(html_1808ee8f93a369da49198c5d8d3ddf80);
+            
+        
+
+        circle_marker_9097a09a3f7f9daa2a2f6cbae5942495.bindPopup(popup_38dae5e4b189221190babba18ad0643a)
+        ;
+
+        
+    
+    
+            circle_marker_9097a09a3f7f9daa2a2f6cbae5942495.bindTooltip(
+                `<div>
+                     CCAFS LC-40
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_488d520e20fb4eb60ae923349459c5f4 = L.circleMarker(
+                [28.56319718, -80.57682003],
+                {"bubblingMouseEvents": true, "color": "#173f5f", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f6c85f", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8909d069225f37c0a46432d3cc2e7747);
+        
+    
+        var popup_5e07c699a7143aa9f1aff1a0a68f1cd6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b9eb35b833aae26c02283caf4efe383e = $(`<div id="html_b9eb35b833aae26c02283caf4efe383e" style="width: 100.0%; height: 100.0%;"><b>CCAFS SLC-40</b><br>Launch records: 7<br>Successful landings: 3/7</div>`)[0];
+                popup_5e07c699a7143aa9f1aff1a0a68f1cd6.setContent(html_b9eb35b833aae26c02283caf4efe383e);
+            
+        
+
+        circle_marker_488d520e20fb4eb60ae923349459c5f4.bindPopup(popup_5e07c699a7143aa9f1aff1a0a68f1cd6)
+        ;
+
+        
+    
+    
+            circle_marker_488d520e20fb4eb60ae923349459c5f4.bindTooltip(
+                `<div>
+                     CCAFS SLC-40
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5b39bc9eefbee5f9060ec32c11ca433a = L.circleMarker(
+                [28.57325457, -80.64689529],
+                {"bubblingMouseEvents": true, "color": "#173f5f", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f6c85f", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8909d069225f37c0a46432d3cc2e7747);
+        
+    
+        var popup_4cd5a54fc875d3a2afdb0dcf5b5d78d9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0d777820ff708a8b506628f586d7ae2e = $(`<div id="html_0d777820ff708a8b506628f586d7ae2e" style="width: 100.0%; height: 100.0%;"><b>KSC LC-39A</b><br>Launch records: 13<br>Successful landings: 10/13</div>`)[0];
+                popup_4cd5a54fc875d3a2afdb0dcf5b5d78d9.setContent(html_0d777820ff708a8b506628f586d7ae2e);
+            
+        
+
+        circle_marker_5b39bc9eefbee5f9060ec32c11ca433a.bindPopup(popup_4cd5a54fc875d3a2afdb0dcf5b5d78d9)
+        ;
+
+        
+    
+    
+            circle_marker_5b39bc9eefbee5f9060ec32c11ca433a.bindTooltip(
+                `<div>
+                     KSC LC-39A
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2ac999afd54f35b697c6b3d01b870d8b = L.circleMarker(
+                [34.63283416, -120.6107455],
+                {"bubblingMouseEvents": true, "color": "#173f5f", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f6c85f", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8909d069225f37c0a46432d3cc2e7747);
+        
+    
+        var popup_b91cdd8449f0ec83415ceceaddd818b3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_18a43eecb429a06f16d90d8a4becee32 = $(`<div id="html_18a43eecb429a06f16d90d8a4becee32" style="width: 100.0%; height: 100.0%;"><b>VAFB SLC-4E</b><br>Launch records: 10<br>Successful landings: 4/10</div>`)[0];
+                popup_b91cdd8449f0ec83415ceceaddd818b3.setContent(html_18a43eecb429a06f16d90d8a4becee32);
+            
+        
+
+        circle_marker_2ac999afd54f35b697c6b3d01b870d8b.bindPopup(popup_b91cdd8449f0ec83415ceceaddd818b3)
+        ;
+
+        
+    
+    
+            circle_marker_2ac999afd54f35b697c6b3d01b870d8b.bindTooltip(
+                `<div>
+                     VAFB SLC-4E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_8909d069225f37c0a46432d3cc2e7747.addTo(map_0915cc7a9f3ae05eb1fb4b31015af592);
+        
+    
+            var feature_group_f457f5d18353ee06940cc7854d2fdba5 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_f26bd667f6f07684e26472db303caec7 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_02763174f9b65fb633a858725a49097e = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_3640d29214eb326312e5a0c6d2aed03f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6ae087c90d7418ebdb5f258e6c0ca83d = $(`<div id="html_6ae087c90d7418ebdb5f258e6c0ca83d" style="width: 100.0%; height: 100.0%;"><b>Flight 1</b><br>2010-06-04<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: LEO<br>Payload: 0 kg</div>`)[0];
+                popup_3640d29214eb326312e5a0c6d2aed03f.setContent(html_6ae087c90d7418ebdb5f258e6c0ca83d);
+            
+        
+
+        circle_marker_02763174f9b65fb633a858725a49097e.bindPopup(popup_3640d29214eb326312e5a0c6d2aed03f)
+        ;
+
+        
+    
+    
+            var circle_marker_79a5ef288eebf6602a75af247711e433 = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_295cab9551a3c95da0ec4554f4202b9f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6b6f5422aef2a15fb2a739ffaf78fc81 = $(`<div id="html_6b6f5422aef2a15fb2a739ffaf78fc81" style="width: 100.0%; height: 100.0%;"><b>Flight 2</b><br>2010-12-08<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: LEO (ISS)<br>Payload: 0 kg</div>`)[0];
+                popup_295cab9551a3c95da0ec4554f4202b9f.setContent(html_6b6f5422aef2a15fb2a739ffaf78fc81);
+            
+        
+
+        circle_marker_79a5ef288eebf6602a75af247711e433.bindPopup(popup_295cab9551a3c95da0ec4554f4202b9f)
+        ;
+
+        
+    
+    
+            var circle_marker_b71ca7fa7602d772095c7771b5f6439f = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_80da637ab8194b51af0038628d7db258 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7343a483865b2d8a33e3c2d09a60fc4d = $(`<div id="html_7343a483865b2d8a33e3c2d09a60fc4d" style="width: 100.0%; height: 100.0%;"><b>Flight 3</b><br>2012-05-22<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: LEO (ISS)<br>Payload: 525 kg</div>`)[0];
+                popup_80da637ab8194b51af0038628d7db258.setContent(html_7343a483865b2d8a33e3c2d09a60fc4d);
+            
+        
+
+        circle_marker_b71ca7fa7602d772095c7771b5f6439f.bindPopup(popup_80da637ab8194b51af0038628d7db258)
+        ;
+
+        
+    
+    
+            var circle_marker_f40aa13a8476aff04c03f3a06035eeb1 = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_c525b15cba3fbc9165a410f1717e9e0d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3f583fba9db73070d0ced5cb51b41c92 = $(`<div id="html_3f583fba9db73070d0ced5cb51b41c92" style="width: 100.0%; height: 100.0%;"><b>Flight 4</b><br>2012-10-08<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: LEO (ISS)<br>Payload: 500 kg</div>`)[0];
+                popup_c525b15cba3fbc9165a410f1717e9e0d.setContent(html_3f583fba9db73070d0ced5cb51b41c92);
+            
+        
+
+        circle_marker_f40aa13a8476aff04c03f3a06035eeb1.bindPopup(popup_c525b15cba3fbc9165a410f1717e9e0d)
+        ;
+
+        
+    
+    
+            var circle_marker_c74bd8dbbd06f8080eba9c4cc4898c7c = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_5d1d4d215c71435f63e8b7b235b92b28 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c3e9939acf6b9284e42b136e57847637 = $(`<div id="html_c3e9939acf6b9284e42b136e57847637" style="width: 100.0%; height: 100.0%;"><b>Flight 5</b><br>2013-03-01<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: LEO (ISS)<br>Payload: 677 kg</div>`)[0];
+                popup_5d1d4d215c71435f63e8b7b235b92b28.setContent(html_c3e9939acf6b9284e42b136e57847637);
+            
+        
+
+        circle_marker_c74bd8dbbd06f8080eba9c4cc4898c7c.bindPopup(popup_5d1d4d215c71435f63e8b7b235b92b28)
+        ;
+
+        
+    
+    
+            var circle_marker_ffc95ed78359c04f32aff3c8c0eec5be = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_ba52b1716280bb274e086445fc1525bd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5012ce13324f6f66b4d2d95aec3b1e21 = $(`<div id="html_5012ce13324f6f66b4d2d95aec3b1e21" style="width: 100.0%; height: 100.0%;"><b>Flight 7</b><br>2013-12-03<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: GTO<br>Payload: 3,170 kg</div>`)[0];
+                popup_ba52b1716280bb274e086445fc1525bd.setContent(html_5012ce13324f6f66b4d2d95aec3b1e21);
+            
+        
+
+        circle_marker_ffc95ed78359c04f32aff3c8c0eec5be.bindPopup(popup_ba52b1716280bb274e086445fc1525bd)
+        ;
+
+        
+    
+    
+            var circle_marker_19cdab0d631bdab936ee8515bff72b4a = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_52bba08f74e9ac85b370b798340f80ea = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9bb05a8792a88c07abcdeb2451c064e1 = $(`<div id="html_9bb05a8792a88c07abcdeb2451c064e1" style="width: 100.0%; height: 100.0%;"><b>Flight 8</b><br>2014-01-06<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: GTO<br>Payload: 3,325 kg</div>`)[0];
+                popup_52bba08f74e9ac85b370b798340f80ea.setContent(html_9bb05a8792a88c07abcdeb2451c064e1);
+            
+        
+
+        circle_marker_19cdab0d631bdab936ee8515bff72b4a.bindPopup(popup_52bba08f74e9ac85b370b798340f80ea)
+        ;
+
+        
+    
+    
+            var circle_marker_d2c920eb34b0f804afe5381beb870e08 = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_29f05b128ec767e2c2523ea9c8a74898 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3700a25460f9e7ab2ab6ad61b9dfe149 = $(`<div id="html_3700a25460f9e7ab2ab6ad61b9dfe149" style="width: 100.0%; height: 100.0%;"><b>Flight 9</b><br>2014-04-18<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: LEO (ISS)<br>Payload: 2,296 kg</div>`)[0];
+                popup_29f05b128ec767e2c2523ea9c8a74898.setContent(html_3700a25460f9e7ab2ab6ad61b9dfe149);
+            
+        
+
+        circle_marker_d2c920eb34b0f804afe5381beb870e08.bindPopup(popup_29f05b128ec767e2c2523ea9c8a74898)
+        ;
+
+        
+    
+    
+            var circle_marker_9ff4719e2578184268f78cdcd8e78f92 = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_f87384226383806132f85ec388389084 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4dd6a344c878f3c2319e7f2e029443d7 = $(`<div id="html_4dd6a344c878f3c2319e7f2e029443d7" style="width: 100.0%; height: 100.0%;"><b>Flight 10</b><br>2014-07-14<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: LEO<br>Payload: 1,316 kg</div>`)[0];
+                popup_f87384226383806132f85ec388389084.setContent(html_4dd6a344c878f3c2319e7f2e029443d7);
+            
+        
+
+        circle_marker_9ff4719e2578184268f78cdcd8e78f92.bindPopup(popup_f87384226383806132f85ec388389084)
+        ;
+
+        
+    
+    
+            var circle_marker_3dc2e32c8f0559561b65a827999d2d5a = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_a1e49cc01fea9b247a9d25664e02a899 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c53b50dc2cb5af8325329d1f01522f5d = $(`<div id="html_c53b50dc2cb5af8325329d1f01522f5d" style="width: 100.0%; height: 100.0%;"><b>Flight 11</b><br>2014-08-05<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: GTO<br>Payload: 4,535 kg</div>`)[0];
+                popup_a1e49cc01fea9b247a9d25664e02a899.setContent(html_c53b50dc2cb5af8325329d1f01522f5d);
+            
+        
+
+        circle_marker_3dc2e32c8f0559561b65a827999d2d5a.bindPopup(popup_a1e49cc01fea9b247a9d25664e02a899)
+        ;
+
+        
+    
+    
+            var circle_marker_a5f4197d4e70e64a15310db2b7e895cb = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_7c81ecca9767e199c5c4f58f53df923f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6986c1424c8ba442dc3cae93b81bf5de = $(`<div id="html_6986c1424c8ba442dc3cae93b81bf5de" style="width: 100.0%; height: 100.0%;"><b>Flight 12</b><br>2014-09-07<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: GTO<br>Payload: 4,428 kg</div>`)[0];
+                popup_7c81ecca9767e199c5c4f58f53df923f.setContent(html_6986c1424c8ba442dc3cae93b81bf5de);
+            
+        
+
+        circle_marker_a5f4197d4e70e64a15310db2b7e895cb.bindPopup(popup_7c81ecca9767e199c5c4f58f53df923f)
+        ;
+
+        
+    
+    
+            var circle_marker_d1912bc8f44a230e2ce6cfcfaf38b636 = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_bad916d9fd2a62d9a4f8cd62303b5b48 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c2d83717e53adb37fba8a2e4842d8ae8 = $(`<div id="html_c2d83717e53adb37fba8a2e4842d8ae8" style="width: 100.0%; height: 100.0%;"><b>Flight 13</b><br>2014-09-21<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: LEO (ISS)<br>Payload: 2,216 kg</div>`)[0];
+                popup_bad916d9fd2a62d9a4f8cd62303b5b48.setContent(html_c2d83717e53adb37fba8a2e4842d8ae8);
+            
+        
+
+        circle_marker_d1912bc8f44a230e2ce6cfcfaf38b636.bindPopup(popup_bad916d9fd2a62d9a4f8cd62303b5b48)
+        ;
+
+        
+    
+    
+            var circle_marker_83d133be12adda68cc80d0ae7480100d = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_97dc7fab3d49b0bfc90c5084cca6e9b7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_71c3f3a357df4fd17a246d401f658b9e = $(`<div id="html_71c3f3a357df4fd17a246d401f658b9e" style="width: 100.0%; height: 100.0%;"><b>Flight 14</b><br>2015-01-10<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: LEO (ISS)<br>Payload: 2,395 kg</div>`)[0];
+                popup_97dc7fab3d49b0bfc90c5084cca6e9b7.setContent(html_71c3f3a357df4fd17a246d401f658b9e);
+            
+        
+
+        circle_marker_83d133be12adda68cc80d0ae7480100d.bindPopup(popup_97dc7fab3d49b0bfc90c5084cca6e9b7)
+        ;
+
+        
+    
+    
+            var circle_marker_71ee59292d42d5aa70aba4454158fc2c = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_3b90c85a2b6119c7f352431b2a0dab1e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ead04186edd67e0eed246021a9db35a2 = $(`<div id="html_ead04186edd67e0eed246021a9db35a2" style="width: 100.0%; height: 100.0%;"><b>Flight 15</b><br>2015-02-11<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: Sun–Earth L1<br>Payload: 570 kg</div>`)[0];
+                popup_3b90c85a2b6119c7f352431b2a0dab1e.setContent(html_ead04186edd67e0eed246021a9db35a2);
+            
+        
+
+        circle_marker_71ee59292d42d5aa70aba4454158fc2c.bindPopup(popup_3b90c85a2b6119c7f352431b2a0dab1e)
+        ;
+
+        
+    
+    
+            var circle_marker_4de7edfbb7df73672b6fa0639f53681c = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_b78a8082e5ecf179ba28b557ac453b5c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_502a5a034b981d8096fad8c4c293fcdd = $(`<div id="html_502a5a034b981d8096fad8c4c293fcdd" style="width: 100.0%; height: 100.0%;"><b>Flight 16</b><br>2015-03-02<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: GTO<br>Payload: 4,159 kg</div>`)[0];
+                popup_b78a8082e5ecf179ba28b557ac453b5c.setContent(html_502a5a034b981d8096fad8c4c293fcdd);
+            
+        
+
+        circle_marker_4de7edfbb7df73672b6fa0639f53681c.bindPopup(popup_b78a8082e5ecf179ba28b557ac453b5c)
+        ;
+
+        
+    
+    
+            var circle_marker_c9706ab5fabd9d8d69e810c75468afe1 = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_772babd39e3b443d87ad5f449ac3640d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f2911e9c4a2cf8fcb12d6331c545102b = $(`<div id="html_f2911e9c4a2cf8fcb12d6331c545102b" style="width: 100.0%; height: 100.0%;"><b>Flight 17</b><br>2015-04-14<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: LEO (ISS)<br>Payload: 1,898 kg</div>`)[0];
+                popup_772babd39e3b443d87ad5f449ac3640d.setContent(html_f2911e9c4a2cf8fcb12d6331c545102b);
+            
+        
+
+        circle_marker_c9706ab5fabd9d8d69e810c75468afe1.bindPopup(popup_772babd39e3b443d87ad5f449ac3640d)
+        ;
+
+        
+    
+    
+            var circle_marker_98f04c6b2e1d7b723e95732361b3f4ec = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_6ba4c64756513fea245b1260939aeef3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9b980a48cb1a221f332c69a49973f915 = $(`<div id="html_9b980a48cb1a221f332c69a49973f915" style="width: 100.0%; height: 100.0%;"><b>Flight 18</b><br>2015-04-27<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: GTO<br>Payload: 4,707 kg</div>`)[0];
+                popup_6ba4c64756513fea245b1260939aeef3.setContent(html_9b980a48cb1a221f332c69a49973f915);
+            
+        
+
+        circle_marker_98f04c6b2e1d7b723e95732361b3f4ec.bindPopup(popup_6ba4c64756513fea245b1260939aeef3)
+        ;
+
+        
+    
+    
+            var circle_marker_50fd9e103b9b4dfb95a4790cdc5cdb4f = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_362dea9a6db7b8e00470ce3bdfc10913 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5698f55ac494e9378b3fd57651a790a7 = $(`<div id="html_5698f55ac494e9378b3fd57651a790a7" style="width: 100.0%; height: 100.0%;"><b>Flight 19</b><br>2015-06-28<br>CCAFS LC-40<br>Successful landing<br>Orbit: LEO (ISS)<br>Payload: 1,952 kg</div>`)[0];
+                popup_362dea9a6db7b8e00470ce3bdfc10913.setContent(html_5698f55ac494e9378b3fd57651a790a7);
+            
+        
+
+        circle_marker_50fd9e103b9b4dfb95a4790cdc5cdb4f.bindPopup(popup_362dea9a6db7b8e00470ce3bdfc10913)
+        ;
+
+        
+    
+    
+            var circle_marker_bebee484dcf09bd9fe79c5818d0020cf = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_c53eba25d3ff7c2694c756ae30465258 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bef82a25bafb7e9b7888eb450c6e88a8 = $(`<div id="html_bef82a25bafb7e9b7888eb450c6e88a8" style="width: 100.0%; height: 100.0%;"><b>Flight 20</b><br>2015-12-22<br>CCAFS LC-40<br>Successful landing<br>Orbit: LEO<br>Payload: 2,034 kg</div>`)[0];
+                popup_c53eba25d3ff7c2694c756ae30465258.setContent(html_bef82a25bafb7e9b7888eb450c6e88a8);
+            
+        
+
+        circle_marker_bebee484dcf09bd9fe79c5818d0020cf.bindPopup(popup_c53eba25d3ff7c2694c756ae30465258)
+        ;
+
+        
+    
+    
+            var circle_marker_20bf803d6a90b14ce9224adb535208e8 = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_b7bb5baef5566893b8e0173376234426 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_47bd75073b914adfde9c4f55fd49f451 = $(`<div id="html_47bd75073b914adfde9c4f55fd49f451" style="width: 100.0%; height: 100.0%;"><b>Flight 22</b><br>2016-03-04<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: GTO<br>Payload: 5,271 kg</div>`)[0];
+                popup_b7bb5baef5566893b8e0173376234426.setContent(html_47bd75073b914adfde9c4f55fd49f451);
+            
+        
+
+        circle_marker_20bf803d6a90b14ce9224adb535208e8.bindPopup(popup_b7bb5baef5566893b8e0173376234426)
+        ;
+
+        
+    
+    
+            var circle_marker_593fc8a209729c8791d7160ec6883e65 = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_7b617a59e51744ee7d777921c00ddf64 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f4f8911f3a936ac1215a91e2d2b57386 = $(`<div id="html_f4f8911f3a936ac1215a91e2d2b57386" style="width: 100.0%; height: 100.0%;"><b>Flight 23</b><br>2016-04-08<br>CCAFS LC-40<br>Successful landing<br>Orbit: LEO (ISS)<br>Payload: 3,136 kg</div>`)[0];
+                popup_7b617a59e51744ee7d777921c00ddf64.setContent(html_f4f8911f3a936ac1215a91e2d2b57386);
+            
+        
+
+        circle_marker_593fc8a209729c8791d7160ec6883e65.bindPopup(popup_7b617a59e51744ee7d777921c00ddf64)
+        ;
+
+        
+    
+    
+            var circle_marker_336789d268e19caeffdbd5032af3a07f = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_aa7670e4f2e89655e07a0de533da5dcc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_927c5556ac4c0f484ee49b2357f536b1 = $(`<div id="html_927c5556ac4c0f484ee49b2357f536b1" style="width: 100.0%; height: 100.0%;"><b>Flight 24</b><br>2016-05-06<br>CCAFS LC-40<br>Successful landing<br>Orbit: GTO<br>Payload: 4,696 kg</div>`)[0];
+                popup_aa7670e4f2e89655e07a0de533da5dcc.setContent(html_927c5556ac4c0f484ee49b2357f536b1);
+            
+        
+
+        circle_marker_336789d268e19caeffdbd5032af3a07f.bindPopup(popup_aa7670e4f2e89655e07a0de533da5dcc)
+        ;
+
+        
+    
+    
+            var circle_marker_4f04a64699e1209452c53448cc15a765 = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_82a29656c4bd1110186040dd764a3493 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_680b1c9982a6c524d2ceb7beceedcf4e = $(`<div id="html_680b1c9982a6c524d2ceb7beceedcf4e" style="width: 100.0%; height: 100.0%;"><b>Flight 25</b><br>2016-05-27<br>CCAFS LC-40<br>Successful landing<br>Orbit: GTO<br>Payload: 3,100 kg</div>`)[0];
+                popup_82a29656c4bd1110186040dd764a3493.setContent(html_680b1c9982a6c524d2ceb7beceedcf4e);
+            
+        
+
+        circle_marker_4f04a64699e1209452c53448cc15a765.bindPopup(popup_82a29656c4bd1110186040dd764a3493)
+        ;
+
+        
+    
+    
+            var circle_marker_efbbed4ac2ea5db14b8cbbb044ee960a = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_c4ecac63816c5376bdaea49053a5c650 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2f6ccf42ad57dd72e2b5fb3cb403eb2f = $(`<div id="html_2f6ccf42ad57dd72e2b5fb3cb403eb2f" style="width: 100.0%; height: 100.0%;"><b>Flight 26</b><br>2016-06-15<br>CCAFS LC-40<br>Unsuccessful landing<br>Orbit: GTO<br>Payload: 3,600 kg</div>`)[0];
+                popup_c4ecac63816c5376bdaea49053a5c650.setContent(html_2f6ccf42ad57dd72e2b5fb3cb403eb2f);
+            
+        
+
+        circle_marker_efbbed4ac2ea5db14b8cbbb044ee960a.bindPopup(popup_c4ecac63816c5376bdaea49053a5c650)
+        ;
+
+        
+    
+    
+            var circle_marker_287c17969f143c34ab006dd040170ce6 = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_6437e8e2db88c7f9bc708c32efa84fa6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_780984dea94e5e0ab9c4411d7f53c956 = $(`<div id="html_780984dea94e5e0ab9c4411d7f53c956" style="width: 100.0%; height: 100.0%;"><b>Flight 27</b><br>2016-07-18<br>CCAFS LC-40<br>Successful landing<br>Orbit: LEO (ISS)<br>Payload: 2,257 kg</div>`)[0];
+                popup_6437e8e2db88c7f9bc708c32efa84fa6.setContent(html_780984dea94e5e0ab9c4411d7f53c956);
+            
+        
+
+        circle_marker_287c17969f143c34ab006dd040170ce6.bindPopup(popup_6437e8e2db88c7f9bc708c32efa84fa6)
+        ;
+
+        
+    
+    
+            var circle_marker_e7802bd4f2e6134543948ca90c174c01 = L.circleMarker(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_6ae43e8f68169f5f48a4f9c97a4e35a8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9175baebabc4303e60e5e11d462774d3 = $(`<div id="html_9175baebabc4303e60e5e11d462774d3" style="width: 100.0%; height: 100.0%;"><b>Flight 28</b><br>2016-08-14<br>CCAFS LC-40<br>Successful landing<br>Orbit: GTO<br>Payload: 4,600 kg</div>`)[0];
+                popup_6ae43e8f68169f5f48a4f9c97a4e35a8.setContent(html_9175baebabc4303e60e5e11d462774d3);
+            
+        
+
+        circle_marker_e7802bd4f2e6134543948ca90c174c01.bindPopup(popup_6ae43e8f68169f5f48a4f9c97a4e35a8)
+        ;
+
+        
+    
+    
+            var circle_marker_dcf645d4b04b76798074421bb85a8838 = L.circleMarker(
+                [34.63283416, -120.6107455],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_34d953df579d68505a8287d6fcc2db2e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_70e39ba6e53b006aa522f14aba710384 = $(`<div id="html_70e39ba6e53b006aa522f14aba710384" style="width: 100.0%; height: 100.0%;"><b>Flight 6</b><br>2013-09-29<br>VAFB SLC-4E<br>Unsuccessful landing<br>Orbit: Polar LEO<br>Payload: 500 kg</div>`)[0];
+                popup_34d953df579d68505a8287d6fcc2db2e.setContent(html_70e39ba6e53b006aa522f14aba710384);
+            
+        
+
+        circle_marker_dcf645d4b04b76798074421bb85a8838.bindPopup(popup_34d953df579d68505a8287d6fcc2db2e)
+        ;
+
+        
+    
+    
+            var circle_marker_3c3acae6b082b3f93d4fec184362e320 = L.circleMarker(
+                [34.63283416, -120.6107455],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_b27cf1fcac90b10d07b556618f6c0421 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_75a4ded015b4331bfd1adbf3cc13ac72 = $(`<div id="html_75a4ded015b4331bfd1adbf3cc13ac72" style="width: 100.0%; height: 100.0%;"><b>Flight 21</b><br>2016-01-17<br>VAFB SLC-4E<br>Unsuccessful landing<br>Orbit: LEO<br>Payload: 553 kg</div>`)[0];
+                popup_b27cf1fcac90b10d07b556618f6c0421.setContent(html_75a4ded015b4331bfd1adbf3cc13ac72);
+            
+        
+
+        circle_marker_3c3acae6b082b3f93d4fec184362e320.bindPopup(popup_b27cf1fcac90b10d07b556618f6c0421)
+        ;
+
+        
+    
+    
+            var circle_marker_6347d5d85f2f898143e3a99e5b15e8db = L.circleMarker(
+                [34.63283416, -120.6107455],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_e3d56ca2acb5eb5a51e53aab1a9c3769 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3b20ab8dee770e6cba90ed408098e791 = $(`<div id="html_3b20ab8dee770e6cba90ed408098e791" style="width: 100.0%; height: 100.0%;"><b>Flight 29</b><br>2017-01-14<br>VAFB SLC-4E<br>Successful landing<br>Orbit: Polar LEO<br>Payload: 9,600 kg</div>`)[0];
+                popup_e3d56ca2acb5eb5a51e53aab1a9c3769.setContent(html_3b20ab8dee770e6cba90ed408098e791);
+            
+        
+
+        circle_marker_6347d5d85f2f898143e3a99e5b15e8db.bindPopup(popup_e3d56ca2acb5eb5a51e53aab1a9c3769)
+        ;
+
+        
+    
+    
+            var circle_marker_1bedee7de7ae5ab4d4510b2af65b9e0c = L.circleMarker(
+                [34.63283416, -120.6107455],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_dbf0ab407c254acb04d7257475e9bf2f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_66214e7db7b403fe945fa34b06ef0ff7 = $(`<div id="html_66214e7db7b403fe945fa34b06ef0ff7" style="width: 100.0%; height: 100.0%;"><b>Flight 37</b><br>2017-06-25<br>VAFB SLC-4E<br>Successful landing<br>Orbit: LEO<br>Payload: 9,600 kg</div>`)[0];
+                popup_dbf0ab407c254acb04d7257475e9bf2f.setContent(html_66214e7db7b403fe945fa34b06ef0ff7);
+            
+        
+
+        circle_marker_1bedee7de7ae5ab4d4510b2af65b9e0c.bindPopup(popup_dbf0ab407c254acb04d7257475e9bf2f)
+        ;
+
+        
+    
+    
+            var circle_marker_aa6fbd934994b42d2b31993398c12c0d = L.circleMarker(
+                [34.63283416, -120.6107455],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_9f24bbfdad83861d5b8a622e7e647d0d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e548fc1bba11d06ab05bf68aaecbe70f = $(`<div id="html_e548fc1bba11d06ab05bf68aaecbe70f" style="width: 100.0%; height: 100.0%;"><b>Flight 40</b><br>2017-08-24<br>VAFB SLC-4E<br>Successful landing<br>Orbit: SSO<br>Payload: 475 kg</div>`)[0];
+                popup_9f24bbfdad83861d5b8a622e7e647d0d.setContent(html_e548fc1bba11d06ab05bf68aaecbe70f);
+            
+        
+
+        circle_marker_aa6fbd934994b42d2b31993398c12c0d.bindPopup(popup_9f24bbfdad83861d5b8a622e7e647d0d)
+        ;
+
+        
+    
+    
+            var circle_marker_dc25c6dc1946005ae953273e7249f1c5 = L.circleMarker(
+                [34.63283416, -120.6107455],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_46b671faf12f93d867d70e47245f8cf8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7e0b8ac0a5180db2d573b3fcf2d13cc4 = $(`<div id="html_7e0b8ac0a5180db2d573b3fcf2d13cc4" style="width: 100.0%; height: 100.0%;"><b>Flight 42</b><br>2017-10-09<br>VAFB SLC-4E<br>Successful landing<br>Orbit: Polar LEO<br>Payload: 9,600 kg</div>`)[0];
+                popup_46b671faf12f93d867d70e47245f8cf8.setContent(html_7e0b8ac0a5180db2d573b3fcf2d13cc4);
+            
+        
+
+        circle_marker_dc25c6dc1946005ae953273e7249f1c5.bindPopup(popup_46b671faf12f93d867d70e47245f8cf8)
+        ;
+
+        
+    
+    
+            var circle_marker_f54e9cbcb0e4092cc7ee590aab6d5d23 = L.circleMarker(
+                [34.63283416, -120.6107455],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_31705972405e930e239ac661b21760a8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_841945e494483199178a41cbe839ae87 = $(`<div id="html_841945e494483199178a41cbe839ae87" style="width: 100.0%; height: 100.0%;"><b>Flight 46</b><br>2017-12-23<br>VAFB SLC-4E<br>Unsuccessful landing<br>Orbit: Polar LEO<br>Payload: 9,600 kg</div>`)[0];
+                popup_31705972405e930e239ac661b21760a8.setContent(html_841945e494483199178a41cbe839ae87);
+            
+        
+
+        circle_marker_f54e9cbcb0e4092cc7ee590aab6d5d23.bindPopup(popup_31705972405e930e239ac661b21760a8)
+        ;
+
+        
+    
+    
+            var circle_marker_7035481e6e651f5d95648353c7897955 = L.circleMarker(
+                [34.63283416, -120.6107455],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_12240600c29da448d3ea2e526200fa87 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_150e584fe628d5a56dff9c1005817e33 = $(`<div id="html_150e584fe628d5a56dff9c1005817e33" style="width: 100.0%; height: 100.0%;"><b>Flight 49</b><br>2018-02-22<br>VAFB SLC-4E<br>Unsuccessful landing<br>Orbit: SSO<br>Payload: 2,150 kg</div>`)[0];
+                popup_12240600c29da448d3ea2e526200fa87.setContent(html_150e584fe628d5a56dff9c1005817e33);
+            
+        
+
+        circle_marker_7035481e6e651f5d95648353c7897955.bindPopup(popup_12240600c29da448d3ea2e526200fa87)
+        ;
+
+        
+    
+    
+            var circle_marker_46b97f0b4ff452cfc9e3dcb8b8e798b0 = L.circleMarker(
+                [34.63283416, -120.6107455],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_1bf2f9835ccacfc7453ca5f340597c26 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_86cf89603e113c221296df28b418a82f = $(`<div id="html_86cf89603e113c221296df28b418a82f" style="width: 100.0%; height: 100.0%;"><b>Flight 51</b><br>2018-03-30<br>VAFB SLC-4E<br>Unsuccessful landing<br>Orbit: Polar LEO<br>Payload: 9,600 kg</div>`)[0];
+                popup_1bf2f9835ccacfc7453ca5f340597c26.setContent(html_86cf89603e113c221296df28b418a82f);
+            
+        
+
+        circle_marker_46b97f0b4ff452cfc9e3dcb8b8e798b0.bindPopup(popup_1bf2f9835ccacfc7453ca5f340597c26)
+        ;
+
+        
+    
+    
+            var circle_marker_e115a09e9c941239fca09f3ca0080371 = L.circleMarker(
+                [34.63283416, -120.6107455],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_0b083345f4f4ff6e41248cb2de373c57 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b0cda28028eb2797e8c236d18e75f707 = $(`<div id="html_b0cda28028eb2797e8c236d18e75f707" style="width: 100.0%; height: 100.0%;"><b>Flight 55</b><br>2018-05-22<br>VAFB SLC-4E<br>Unsuccessful landing<br>Orbit: Polar LEO<br>Payload: 6,460 kg</div>`)[0];
+                popup_0b083345f4f4ff6e41248cb2de373c57.setContent(html_b0cda28028eb2797e8c236d18e75f707);
+            
+        
+
+        circle_marker_e115a09e9c941239fca09f3ca0080371.bindPopup(popup_0b083345f4f4ff6e41248cb2de373c57)
+        ;
+
+        
+    
+    
+            var circle_marker_66a36c9bfb21bca0a1b3ded3b68a0073 = L.circleMarker(
+                [28.57325457, -80.64689529],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_aec907926e97b5a2abd3ebfc7f923f84 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_87f925fda43c8c708d96f931c5259fcd = $(`<div id="html_87f925fda43c8c708d96f931c5259fcd" style="width: 100.0%; height: 100.0%;"><b>Flight 30</b><br>2017-02-19<br>KSC LC-39A<br>Successful landing<br>Orbit: LEO (ISS)<br>Payload: 2,490 kg</div>`)[0];
+                popup_aec907926e97b5a2abd3ebfc7f923f84.setContent(html_87f925fda43c8c708d96f931c5259fcd);
+            
+        
+
+        circle_marker_66a36c9bfb21bca0a1b3ded3b68a0073.bindPopup(popup_aec907926e97b5a2abd3ebfc7f923f84)
+        ;
+
+        
+    
+    
+            var circle_marker_5df875a0d7e769e74ff0afd3c0f65c58 = L.circleMarker(
+                [28.57325457, -80.64689529],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_f0bf158e6dd0ef443e7bf660ec781ebf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_44c9ab97c4d37a9981b1290c45d6c995 = $(`<div id="html_44c9ab97c4d37a9981b1290c45d6c995" style="width: 100.0%; height: 100.0%;"><b>Flight 31</b><br>2017-03-16<br>KSC LC-39A<br>Unsuccessful landing<br>Orbit: GTO<br>Payload: 5,600 kg</div>`)[0];
+                popup_f0bf158e6dd0ef443e7bf660ec781ebf.setContent(html_44c9ab97c4d37a9981b1290c45d6c995);
+            
+        
+
+        circle_marker_5df875a0d7e769e74ff0afd3c0f65c58.bindPopup(popup_f0bf158e6dd0ef443e7bf660ec781ebf)
+        ;
+
+        
+    
+    
+            var circle_marker_040214c923b91d17a9324caef3e3e683 = L.circleMarker(
+                [28.57325457, -80.64689529],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_a01563e169b2915bb0f5ba4ec366f158 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7fc5836438aeb6befb3678be59460ff3 = $(`<div id="html_7fc5836438aeb6befb3678be59460ff3" style="width: 100.0%; height: 100.0%;"><b>Flight 32</b><br>2017-03-30<br>KSC LC-39A<br>Successful landing<br>Orbit: GTO<br>Payload: 5,300 kg</div>`)[0];
+                popup_a01563e169b2915bb0f5ba4ec366f158.setContent(html_7fc5836438aeb6befb3678be59460ff3);
+            
+        
+
+        circle_marker_040214c923b91d17a9324caef3e3e683.bindPopup(popup_a01563e169b2915bb0f5ba4ec366f158)
+        ;
+
+        
+    
+    
+            var circle_marker_a3267957a0d278b3b3bd79248c643043 = L.circleMarker(
+                [28.57325457, -80.64689529],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_c87f59a36d792326cc8d36a46d8b43a6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_44debc810089bed1680182104c1cdd90 = $(`<div id="html_44debc810089bed1680182104c1cdd90" style="width: 100.0%; height: 100.0%;"><b>Flight 33</b><br>2017-05-01<br>KSC LC-39A<br>Successful landing<br>Orbit: LEO<br>Payload: 3,697 kg</div>`)[0];
+                popup_c87f59a36d792326cc8d36a46d8b43a6.setContent(html_44debc810089bed1680182104c1cdd90);
+            
+        
+
+        circle_marker_a3267957a0d278b3b3bd79248c643043.bindPopup(popup_c87f59a36d792326cc8d36a46d8b43a6)
+        ;
+
+        
+    
+    
+            var circle_marker_e0d55e8e134716d2e38b9d02df0e2468 = L.circleMarker(
+                [28.57325457, -80.64689529],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_b552b0d1d59620086fe1bfd282be389d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1196c3f1c305c74cf075da56d89e9c7a = $(`<div id="html_1196c3f1c305c74cf075da56d89e9c7a" style="width: 100.0%; height: 100.0%;"><b>Flight 34</b><br>2017-05-15<br>KSC LC-39A<br>Unsuccessful landing<br>Orbit: GTO<br>Payload: 6,070 kg</div>`)[0];
+                popup_b552b0d1d59620086fe1bfd282be389d.setContent(html_1196c3f1c305c74cf075da56d89e9c7a);
+            
+        
+
+        circle_marker_e0d55e8e134716d2e38b9d02df0e2468.bindPopup(popup_b552b0d1d59620086fe1bfd282be389d)
+        ;
+
+        
+    
+    
+            var circle_marker_9d465906adb02dfbb64567bd72ef4919 = L.circleMarker(
+                [28.57325457, -80.64689529],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_e75a5c839e03ae2b95076733465bcc9d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eda4363b9fe40d04878c1040d0645db3 = $(`<div id="html_eda4363b9fe40d04878c1040d0645db3" style="width: 100.0%; height: 100.0%;"><b>Flight 35</b><br>2017-06-03<br>KSC LC-39A<br>Successful landing<br>Orbit: LEO (ISS)<br>Payload: 2,708 kg</div>`)[0];
+                popup_e75a5c839e03ae2b95076733465bcc9d.setContent(html_eda4363b9fe40d04878c1040d0645db3);
+            
+        
+
+        circle_marker_9d465906adb02dfbb64567bd72ef4919.bindPopup(popup_e75a5c839e03ae2b95076733465bcc9d)
+        ;
+
+        
+    
+    
+            var circle_marker_5b7f416c0fc8513b3970ad069feaaf22 = L.circleMarker(
+                [28.57325457, -80.64689529],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_e412e5c82686c8f3193e65f5ef6d334f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_49f1df6b1426fef0d9c6cc35075fe61d = $(`<div id="html_49f1df6b1426fef0d9c6cc35075fe61d" style="width: 100.0%; height: 100.0%;"><b>Flight 36</b><br>2017-06-23<br>KSC LC-39A<br>Successful landing<br>Orbit: GTO<br>Payload: 3,669 kg</div>`)[0];
+                popup_e412e5c82686c8f3193e65f5ef6d334f.setContent(html_49f1df6b1426fef0d9c6cc35075fe61d);
+            
+        
+
+        circle_marker_5b7f416c0fc8513b3970ad069feaaf22.bindPopup(popup_e412e5c82686c8f3193e65f5ef6d334f)
+        ;
+
+        
+    
+    
+            var circle_marker_8f9d8decb77754832215dfb882eddfeb = L.circleMarker(
+                [28.57325457, -80.64689529],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_f248c5efffd7245a6e16ae626197687d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3106f579604baea7cf165b201b5fe3e8 = $(`<div id="html_3106f579604baea7cf165b201b5fe3e8" style="width: 100.0%; height: 100.0%;"><b>Flight 38</b><br>2017-07-05<br>KSC LC-39A<br>Unsuccessful landing<br>Orbit: GTO<br>Payload: 6,761 kg</div>`)[0];
+                popup_f248c5efffd7245a6e16ae626197687d.setContent(html_3106f579604baea7cf165b201b5fe3e8);
+            
+        
+
+        circle_marker_8f9d8decb77754832215dfb882eddfeb.bindPopup(popup_f248c5efffd7245a6e16ae626197687d)
+        ;
+
+        
+    
+    
+            var circle_marker_da738df76a36c27ad75f233b3e03f277 = L.circleMarker(
+                [28.57325457, -80.64689529],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_b790de3434340815dddc397aad11d4f4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f3c9b1451ddbaf3f3e3427a70db5af41 = $(`<div id="html_f3c9b1451ddbaf3f3e3427a70db5af41" style="width: 100.0%; height: 100.0%;"><b>Flight 39</b><br>2017-08-14<br>KSC LC-39A<br>Successful landing<br>Orbit: LEO (ISS)<br>Payload: 3,310 kg</div>`)[0];
+                popup_b790de3434340815dddc397aad11d4f4.setContent(html_f3c9b1451ddbaf3f3e3427a70db5af41);
+            
+        
+
+        circle_marker_da738df76a36c27ad75f233b3e03f277.bindPopup(popup_b790de3434340815dddc397aad11d4f4)
+        ;
+
+        
+    
+    
+            var circle_marker_343372b8f80e4ff51e231d052fcc041e = L.circleMarker(
+                [28.57325457, -80.64689529],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_d6a88e8afaabd50b2af7e7141c2d6c5e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b29c9da40f87d3a4cdd2eb22d4f8929e = $(`<div id="html_b29c9da40f87d3a4cdd2eb22d4f8929e" style="width: 100.0%; height: 100.0%;"><b>Flight 41</b><br>2017-09-07<br>KSC LC-39A<br>Successful landing<br>Orbit: LEO<br>Payload: 4,990 kg</div>`)[0];
+                popup_d6a88e8afaabd50b2af7e7141c2d6c5e.setContent(html_b29c9da40f87d3a4cdd2eb22d4f8929e);
+            
+        
+
+        circle_marker_343372b8f80e4ff51e231d052fcc041e.bindPopup(popup_d6a88e8afaabd50b2af7e7141c2d6c5e)
+        ;
+
+        
+    
+    
+            var circle_marker_558594a6769f5525bff9b2a2a929ba8c = L.circleMarker(
+                [28.57325457, -80.64689529],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_78959fa131f597928e65d6f1b8362829 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_beceb4bd6d363c570350c33045edd6f8 = $(`<div id="html_beceb4bd6d363c570350c33045edd6f8" style="width: 100.0%; height: 100.0%;"><b>Flight 43</b><br>2017-10-11<br>KSC LC-39A<br>Successful landing<br>Orbit: GTO<br>Payload: 5,200 kg</div>`)[0];
+                popup_78959fa131f597928e65d6f1b8362829.setContent(html_beceb4bd6d363c570350c33045edd6f8);
+            
+        
+
+        circle_marker_558594a6769f5525bff9b2a2a929ba8c.bindPopup(popup_78959fa131f597928e65d6f1b8362829)
+        ;
+
+        
+    
+    
+            var circle_marker_242d73183dc9c47d9cd6cbc9f2f29213 = L.circleMarker(
+                [28.57325457, -80.64689529],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_8db4e25898d9284da451386e7cb27aa5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2aed2dcbfee35a0006a2420bbd2869c5 = $(`<div id="html_2aed2dcbfee35a0006a2420bbd2869c5" style="width: 100.0%; height: 100.0%;"><b>Flight 44</b><br>2017-10-30<br>KSC LC-39A<br>Successful landing<br>Orbit: GTO<br>Payload: 3,500 kg</div>`)[0];
+                popup_8db4e25898d9284da451386e7cb27aa5.setContent(html_2aed2dcbfee35a0006a2420bbd2869c5);
+            
+        
+
+        circle_marker_242d73183dc9c47d9cd6cbc9f2f29213.bindPopup(popup_8db4e25898d9284da451386e7cb27aa5)
+        ;
+
+        
+    
+    
+            var circle_marker_ead095b769fb410cfb149faa0610726e = L.circleMarker(
+                [28.57325457, -80.64689529],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_1f498a6e668dfb195070613a470ceac8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_67e2b0cc12ba1b1abdd22a51aafc384e = $(`<div id="html_67e2b0cc12ba1b1abdd22a51aafc384e" style="width: 100.0%; height: 100.0%;"><b>Flight 54</b><br>2018-05-11<br>KSC LC-39A<br>Successful landing<br>Orbit: GTO<br>Payload: 3,600 kg</div>`)[0];
+                popup_1f498a6e668dfb195070613a470ceac8.setContent(html_67e2b0cc12ba1b1abdd22a51aafc384e);
+            
+        
+
+        circle_marker_ead095b769fb410cfb149faa0610726e.bindPopup(popup_1f498a6e668dfb195070613a470ceac8)
+        ;
+
+        
+    
+    
+            var circle_marker_8beaaeb034b9783656b094c35829d4d6 = L.circleMarker(
+                [28.56319718, -80.57682003],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_b9e3b38ab9f849dfd73a9bc66ca319b9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f228afc33ed65c23fdbe23979439d2e5 = $(`<div id="html_f228afc33ed65c23fdbe23979439d2e5" style="width: 100.0%; height: 100.0%;"><b>Flight 45</b><br>2017-12-15<br>CCAFS SLC-40<br>Successful landing<br>Orbit: LEO (ISS)<br>Payload: 2,205 kg</div>`)[0];
+                popup_b9e3b38ab9f849dfd73a9bc66ca319b9.setContent(html_f228afc33ed65c23fdbe23979439d2e5);
+            
+        
+
+        circle_marker_8beaaeb034b9783656b094c35829d4d6.bindPopup(popup_b9e3b38ab9f849dfd73a9bc66ca319b9)
+        ;
+
+        
+    
+    
+            var circle_marker_807777df66a2ac43865b54e09252829d = L.circleMarker(
+                [28.56319718, -80.57682003],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_e134b8d4c1e2cc485375b0d0130c10c2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7a7107e67bdf45be2f67ec611439e1d6 = $(`<div id="html_7a7107e67bdf45be2f67ec611439e1d6" style="width: 100.0%; height: 100.0%;"><b>Flight 47</b><br>2018-01-08<br>CCAFS SLC-40<br>Successful landing<br>Orbit: LEO<br>Payload: 3,697 kg</div>`)[0];
+                popup_e134b8d4c1e2cc485375b0d0130c10c2.setContent(html_7a7107e67bdf45be2f67ec611439e1d6);
+            
+        
+
+        circle_marker_807777df66a2ac43865b54e09252829d.bindPopup(popup_e134b8d4c1e2cc485375b0d0130c10c2)
+        ;
+
+        
+    
+    
+            var circle_marker_909db25ececeaaadb43efb640c32f1ca = L.circleMarker(
+                [28.56319718, -80.57682003],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_4399df481853e0b0321e97a807e3372f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c067ae086df692fcc9b76625ba4a7848 = $(`<div id="html_c067ae086df692fcc9b76625ba4a7848" style="width: 100.0%; height: 100.0%;"><b>Flight 48</b><br>2018-01-31<br>CCAFS SLC-40<br>Unsuccessful landing<br>Orbit: GTO<br>Payload: 4,230 kg</div>`)[0];
+                popup_4399df481853e0b0321e97a807e3372f.setContent(html_c067ae086df692fcc9b76625ba4a7848);
+            
+        
+
+        circle_marker_909db25ececeaaadb43efb640c32f1ca.bindPopup(popup_4399df481853e0b0321e97a807e3372f)
+        ;
+
+        
+    
+    
+            var circle_marker_80a3394967a23a455de0be5674a24268 = L.circleMarker(
+                [28.56319718, -80.57682003],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_996be9a00203c62a465104515a0c2cd3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0209b4f64634b8e3cd438e98474c85f8 = $(`<div id="html_0209b4f64634b8e3cd438e98474c85f8" style="width: 100.0%; height: 100.0%;"><b>Flight 50</b><br>2018-03-06<br>CCAFS SLC-40<br>Unsuccessful landing<br>Orbit: GTO<br>Payload: 6,092 kg</div>`)[0];
+                popup_996be9a00203c62a465104515a0c2cd3.setContent(html_0209b4f64634b8e3cd438e98474c85f8);
+            
+        
+
+        circle_marker_80a3394967a23a455de0be5674a24268.bindPopup(popup_996be9a00203c62a465104515a0c2cd3)
+        ;
+
+        
+    
+    
+            var circle_marker_f5dfc52e0977640bb97628cb47ed6d61 = L.circleMarker(
+                [28.56319718, -80.57682003],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_2a50ffe2db7e27b45aac6d461149b52d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_07de0eabed5e6f718af4af90e3edf364 = $(`<div id="html_07de0eabed5e6f718af4af90e3edf364" style="width: 100.0%; height: 100.0%;"><b>Flight 52</b><br>2018-04-02<br>CCAFS SLC-40<br>Unsuccessful landing<br>Orbit: LEO (ISS)<br>Payload: 2,647 kg</div>`)[0];
+                popup_2a50ffe2db7e27b45aac6d461149b52d.setContent(html_07de0eabed5e6f718af4af90e3edf364);
+            
+        
+
+        circle_marker_f5dfc52e0977640bb97628cb47ed6d61.bindPopup(popup_2a50ffe2db7e27b45aac6d461149b52d)
+        ;
+
+        
+    
+    
+            var circle_marker_3386164f19779d519832706e2ecab0b3 = L.circleMarker(
+                [28.56319718, -80.57682003],
+                {"bubblingMouseEvents": true, "color": "#16803c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16803c", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_86187141d1c0c28ee74b5ad1368327f7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e4b8c780926ee7558c7857c65364821f = $(`<div id="html_e4b8c780926ee7558c7857c65364821f" style="width: 100.0%; height: 100.0%;"><b>Flight 53</b><br>2018-04-18<br>CCAFS SLC-40<br>Successful landing<br>Orbit: HEO<br>Payload: 362 kg</div>`)[0];
+                popup_86187141d1c0c28ee74b5ad1368327f7.setContent(html_e4b8c780926ee7558c7857c65364821f);
+            
+        
+
+        circle_marker_3386164f19779d519832706e2ecab0b3.bindPopup(popup_86187141d1c0c28ee74b5ad1368327f7)
+        ;
+
+        
+    
+    
+            var circle_marker_2f3928cb9ac0ed762860da296542db73 = L.circleMarker(
+                [28.56319718, -80.57682003],
+                {"bubblingMouseEvents": true, "color": "#cb3d3d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cb3d3d", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(marker_cluster_f26bd667f6f07684e26472db303caec7);
+        
+    
+        var popup_22f6bd8ff819d2e5bb81702bc9e9e056 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_48a28523621b5a237684fd303f94b389 = $(`<div id="html_48a28523621b5a237684fd303f94b389" style="width: 100.0%; height: 100.0%;"><b>Flight 56</b><br>2018-06-04<br>CCAFS SLC-40<br>Unsuccessful landing<br>Orbit: GTO<br>Payload: 5,384 kg</div>`)[0];
+                popup_22f6bd8ff819d2e5bb81702bc9e9e056.setContent(html_48a28523621b5a237684fd303f94b389);
+            
+        
+
+        circle_marker_2f3928cb9ac0ed762860da296542db73.bindPopup(popup_22f6bd8ff819d2e5bb81702bc9e9e056)
+        ;
+
+        
+    
+    
+            marker_cluster_f26bd667f6f07684e26472db303caec7.addTo(feature_group_f457f5d18353ee06940cc7854d2fdba5);
+        
+    
+            feature_group_f457f5d18353ee06940cc7854d2fdba5.addTo(map_0915cc7a9f3ae05eb1fb4b31015af592);
+        
+    
+            var feature_group_f0e8a773f626cb37d559ee58cb7d91f7 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_7f140468936ab2c0f7facbe2cdb3b895 = L.polyline(
+                [[28.56230197, -80.57735648], [28.5634, -80.56796]],
+                {"bubblingMouseEvents": true, "color": "#1596a5", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1596a5", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f0e8a773f626cb37d559ee58cb7d91f7);
+        
+    
+            poly_line_7f140468936ab2c0f7facbe2cdb3b895.bindTooltip(
+                `<div>
+                     CCAFS LC-40 to selected coastline: 0.93 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e223d8d972a1fdd14642942d668d7f5 = L.circleMarker(
+                [28.5634, -80.56796],
+                {"bubblingMouseEvents": true, "color": "#1596a5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1596a5", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f0e8a773f626cb37d559ee58cb7d91f7);
+        
+    
+            circle_marker_0e223d8d972a1fdd14642942d668d7f5.bindTooltip(
+                `<div>
+                     CCAFS LC-40 coastline: 0.93 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4f86cceb0ec0a2f6b4fd71f55cb85d7f = L.marker(
+                [28.5634, -80.56796],
+                {
+}
+            ).addTo(feature_group_f0e8a773f626cb37d559ee58cb7d91f7);
+        
+    
+            var div_icon_a2de5a02c5d22c8974523bd86f36aaa5 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;color:#1596a5;font-weight:bold\"\u003e0.93 km\u003c/div\u003e",
+  "iconSize": [110, 18],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_4f86cceb0ec0a2f6b4fd71f55cb85d7f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4f86cceb0ec0a2f6b4fd71f55cb85d7f.setIcon(div_icon_a2de5a02c5d22c8974523bd86f36aaa5);
+            
+    
+            var poly_line_a19f2f926f41f472ffd2b50bc7811fdf = L.polyline(
+                [[28.56319718, -80.57682003], [28.56409, -80.56806]],
+                {"bubblingMouseEvents": true, "color": "#1596a5", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1596a5", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f0e8a773f626cb37d559ee58cb7d91f7);
+        
+    
+            poly_line_a19f2f926f41f472ffd2b50bc7811fdf.bindTooltip(
+                `<div>
+                     CCAFS SLC-40 to selected coastline: 0.86 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_465ffe88d7188d0929e2c56ba9e68907 = L.circleMarker(
+                [28.56409, -80.56806],
+                {"bubblingMouseEvents": true, "color": "#1596a5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1596a5", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f0e8a773f626cb37d559ee58cb7d91f7);
+        
+    
+            circle_marker_465ffe88d7188d0929e2c56ba9e68907.bindTooltip(
+                `<div>
+                     CCAFS SLC-40 coastline: 0.86 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e95553bc7d5bdc50da2d9c381c6d89ce = L.marker(
+                [28.56409, -80.56806],
+                {
+}
+            ).addTo(feature_group_f0e8a773f626cb37d559ee58cb7d91f7);
+        
+    
+            var div_icon_de8e5cc055572029bf292ca69a79aaf6 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;color:#1596a5;font-weight:bold\"\u003e0.86 km\u003c/div\u003e",
+  "iconSize": [110, 18],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_e95553bc7d5bdc50da2d9c381c6d89ce.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e95553bc7d5bdc50da2d9c381c6d89ce.setIcon(div_icon_de8e5cc055572029bf292ca69a79aaf6);
+            
+    
+            var poly_line_725b69987a607ff3fce9f16ce6149e0a = L.polyline(
+                [[28.57325457, -80.64689529], [28.60283, -80.58815]],
+                {"bubblingMouseEvents": true, "color": "#1596a5", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1596a5", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f0e8a773f626cb37d559ee58cb7d91f7);
+        
+    
+            poly_line_725b69987a607ff3fce9f16ce6149e0a.bindTooltip(
+                `<div>
+                     KSC LC-39A to selected coastline: 6.61 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4e784d35cf8c04bc463163c6f35c75ac = L.circleMarker(
+                [28.60283, -80.58815],
+                {"bubblingMouseEvents": true, "color": "#1596a5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1596a5", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f0e8a773f626cb37d559ee58cb7d91f7);
+        
+    
+            circle_marker_4e784d35cf8c04bc463163c6f35c75ac.bindTooltip(
+                `<div>
+                     KSC LC-39A coastline: 6.61 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f0d8a4abc1c4e5b90e7c0adf91ba89ff = L.marker(
+                [28.60283, -80.58815],
+                {
+}
+            ).addTo(feature_group_f0e8a773f626cb37d559ee58cb7d91f7);
+        
+    
+            var div_icon_78288e68479563272fcd7fb319b85814 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;color:#1596a5;font-weight:bold\"\u003e6.61 km\u003c/div\u003e",
+  "iconSize": [110, 18],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_f0d8a4abc1c4e5b90e7c0adf91ba89ff.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f0d8a4abc1c4e5b90e7c0adf91ba89ff.setIcon(div_icon_78288e68479563272fcd7fb319b85814);
+            
+    
+            var poly_line_b3d4774d0453552266657139c0427bfd = L.polyline(
+                [[34.63283416, -120.6107455], [34.6347, -120.62531]],
+                {"bubblingMouseEvents": true, "color": "#1596a5", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1596a5", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f0e8a773f626cb37d559ee58cb7d91f7);
+        
+    
+            poly_line_b3d4774d0453552266657139c0427bfd.bindTooltip(
+                `<div>
+                     VAFB SLC-4E to selected coastline: 1.35 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e66f6ca435d5c7b987a76aef6a75bfe3 = L.circleMarker(
+                [34.6347, -120.62531],
+                {"bubblingMouseEvents": true, "color": "#1596a5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1596a5", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f0e8a773f626cb37d559ee58cb7d91f7);
+        
+    
+            circle_marker_e66f6ca435d5c7b987a76aef6a75bfe3.bindTooltip(
+                `<div>
+                     VAFB SLC-4E coastline: 1.35 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0bc586d56f01cefdb177a7f7a1facc38 = L.marker(
+                [34.6347, -120.62531],
+                {
+}
+            ).addTo(feature_group_f0e8a773f626cb37d559ee58cb7d91f7);
+        
+    
+            var div_icon_61594723e1abb310c6ef37a38aed4155 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;color:#1596a5;font-weight:bold\"\u003e1.35 km\u003c/div\u003e",
+  "iconSize": [110, 18],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_0bc586d56f01cefdb177a7f7a1facc38.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0bc586d56f01cefdb177a7f7a1facc38.setIcon(div_icon_61594723e1abb310c6ef37a38aed4155);
+            
+    
+            var feature_group_3282f1c8384ae2eaee037fb6fb40fd32 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_0d9655ee902cb56345ad1700f4fb0349 = L.polyline(
+                [[28.56230197, -80.57735648], [28.57217, -80.58528]],
+                {"bubblingMouseEvents": true, "color": "#8e5ea2", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#8e5ea2", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_3282f1c8384ae2eaee037fb6fb40fd32);
+        
+    
+            poly_line_0d9655ee902cb56345ad1700f4fb0349.bindTooltip(
+                `<div>
+                     CCAFS LC-40 to selected railway: 1.34 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1dcfca69991c2b72821bb7d4dd2661f8 = L.circleMarker(
+                [28.57217, -80.58528],
+                {"bubblingMouseEvents": true, "color": "#8e5ea2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8e5ea2", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3282f1c8384ae2eaee037fb6fb40fd32);
+        
+    
+            circle_marker_1dcfca69991c2b72821bb7d4dd2661f8.bindTooltip(
+                `<div>
+                     CCAFS LC-40 railway: 1.34 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_efe05e29d204ad5ba95897ab31fbd613 = L.marker(
+                [28.57217, -80.58528],
+                {
+}
+            ).addTo(feature_group_3282f1c8384ae2eaee037fb6fb40fd32);
+        
+    
+            var div_icon_9cab1aca5422dafa715a8c009790caed = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;color:#8e5ea2;font-weight:bold\"\u003e1.34 km\u003c/div\u003e",
+  "iconSize": [110, 18],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_efe05e29d204ad5ba95897ab31fbd613.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_efe05e29d204ad5ba95897ab31fbd613.setIcon(div_icon_9cab1aca5422dafa715a8c009790caed);
+            
+    
+            var poly_line_b9413f741bcb1f464880c80a64573987 = L.polyline(
+                [[28.56319718, -80.57682003], [28.57217, -80.58528]],
+                {"bubblingMouseEvents": true, "color": "#8e5ea2", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#8e5ea2", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_3282f1c8384ae2eaee037fb6fb40fd32);
+        
+    
+            poly_line_b9413f741bcb1f464880c80a64573987.bindTooltip(
+                `<div>
+                     CCAFS SLC-40 to selected railway: 1.30 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cf70c68384e88292843db04e84c5c049 = L.circleMarker(
+                [28.57217, -80.58528],
+                {"bubblingMouseEvents": true, "color": "#8e5ea2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8e5ea2", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3282f1c8384ae2eaee037fb6fb40fd32);
+        
+    
+            circle_marker_cf70c68384e88292843db04e84c5c049.bindTooltip(
+                `<div>
+                     CCAFS SLC-40 railway: 1.30 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_58092e57deaca5e132dc8dafd89476db = L.marker(
+                [28.57217, -80.58528],
+                {
+}
+            ).addTo(feature_group_3282f1c8384ae2eaee037fb6fb40fd32);
+        
+    
+            var div_icon_569fb3923dde3b25e2151754fb6613c7 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;color:#8e5ea2;font-weight:bold\"\u003e1.30 km\u003c/div\u003e",
+  "iconSize": [110, 18],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_58092e57deaca5e132dc8dafd89476db.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_58092e57deaca5e132dc8dafd89476db.setIcon(div_icon_569fb3923dde3b25e2151754fb6613c7);
+            
+    
+            var poly_line_fe72b3f40083dbceb9e7ede47b81414f = L.polyline(
+                [[28.57325457, -80.64689529], [28.57314, -80.65398]],
+                {"bubblingMouseEvents": true, "color": "#8e5ea2", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#8e5ea2", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_3282f1c8384ae2eaee037fb6fb40fd32);
+        
+    
+            poly_line_fe72b3f40083dbceb9e7ede47b81414f.bindTooltip(
+                `<div>
+                     KSC LC-39A to selected railway: 0.69 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9cf169767d7767793e0064afb97d69d6 = L.circleMarker(
+                [28.57314, -80.65398],
+                {"bubblingMouseEvents": true, "color": "#8e5ea2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8e5ea2", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3282f1c8384ae2eaee037fb6fb40fd32);
+        
+    
+            circle_marker_9cf169767d7767793e0064afb97d69d6.bindTooltip(
+                `<div>
+                     KSC LC-39A railway: 0.69 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0b9ee833383ec855bbcd501a9466eaf1 = L.marker(
+                [28.57314, -80.65398],
+                {
+}
+            ).addTo(feature_group_3282f1c8384ae2eaee037fb6fb40fd32);
+        
+    
+            var div_icon_7e2757097089255aecc0a8612ca20a0b = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;color:#8e5ea2;font-weight:bold\"\u003e0.69 km\u003c/div\u003e",
+  "iconSize": [110, 18],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_0b9ee833383ec855bbcd501a9466eaf1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0b9ee833383ec855bbcd501a9466eaf1.setIcon(div_icon_7e2757097089255aecc0a8612ca20a0b);
+            
+    
+            var poly_line_59f40031a921a77ebc09149c19c5b201 = L.polyline(
+                [[34.63283416, -120.6107455], [34.63585, -120.62401]],
+                {"bubblingMouseEvents": true, "color": "#8e5ea2", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#8e5ea2", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_3282f1c8384ae2eaee037fb6fb40fd32);
+        
+    
+            poly_line_59f40031a921a77ebc09149c19c5b201.bindTooltip(
+                `<div>
+                     VAFB SLC-4E to selected railway: 1.26 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8c719d2c8f3d7a0830b2ab5d522e5749 = L.circleMarker(
+                [34.63585, -120.62401],
+                {"bubblingMouseEvents": true, "color": "#8e5ea2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8e5ea2", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_3282f1c8384ae2eaee037fb6fb40fd32);
+        
+    
+            circle_marker_8c719d2c8f3d7a0830b2ab5d522e5749.bindTooltip(
+                `<div>
+                     VAFB SLC-4E railway: 1.26 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_efb758d71169f28498004fbd95f60fa3 = L.marker(
+                [34.63585, -120.62401],
+                {
+}
+            ).addTo(feature_group_3282f1c8384ae2eaee037fb6fb40fd32);
+        
+    
+            var div_icon_ee2fc8a6a500cde8a7fb5794d23d4cef = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;color:#8e5ea2;font-weight:bold\"\u003e1.26 km\u003c/div\u003e",
+  "iconSize": [110, 18],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_efb758d71169f28498004fbd95f60fa3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_efb758d71169f28498004fbd95f60fa3.setIcon(div_icon_ee2fc8a6a500cde8a7fb5794d23d4cef);
+            
+    
+            var feature_group_f00df07dc2e4bb384146868747e7eae5 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_7959124dd35704c97868b6357d32b4e9 = L.polyline(
+                [[28.56230197, -80.57735648], [28.56301, -80.57076]],
+                {"bubblingMouseEvents": true, "color": "#dd8a00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#dd8a00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f00df07dc2e4bb384146868747e7eae5);
+        
+    
+            poly_line_7959124dd35704c97868b6357d32b4e9.bindTooltip(
+                `<div>
+                     CCAFS LC-40 to selected highway: 0.65 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_53c7caef1a87799dce3ae97f75653cee = L.circleMarker(
+                [28.56301, -80.57076],
+                {"bubblingMouseEvents": true, "color": "#dd8a00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dd8a00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f00df07dc2e4bb384146868747e7eae5);
+        
+    
+            circle_marker_53c7caef1a87799dce3ae97f75653cee.bindTooltip(
+                `<div>
+                     CCAFS LC-40 highway: 0.65 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c28a560b0160d9414a06f1571d114458 = L.marker(
+                [28.56301, -80.57076],
+                {
+}
+            ).addTo(feature_group_f00df07dc2e4bb384146868747e7eae5);
+        
+    
+            var div_icon_2a06e97067b2d02671ebd069684fe7c5 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;color:#dd8a00;font-weight:bold\"\u003e0.65 km\u003c/div\u003e",
+  "iconSize": [110, 18],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_c28a560b0160d9414a06f1571d114458.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c28a560b0160d9414a06f1571d114458.setIcon(div_icon_2a06e97067b2d02671ebd069684fe7c5);
+            
+    
+            var poly_line_326870f7eeab7d899332400b5d40a7b3 = L.polyline(
+                [[28.56319718, -80.57682003], [28.56385, -80.57088]],
+                {"bubblingMouseEvents": true, "color": "#dd8a00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#dd8a00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f00df07dc2e4bb384146868747e7eae5);
+        
+    
+            poly_line_326870f7eeab7d899332400b5d40a7b3.bindTooltip(
+                `<div>
+                     CCAFS SLC-40 to selected highway: 0.58 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5e879960489a4784427341d6dfe74d4c = L.circleMarker(
+                [28.56385, -80.57088],
+                {"bubblingMouseEvents": true, "color": "#dd8a00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dd8a00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f00df07dc2e4bb384146868747e7eae5);
+        
+    
+            circle_marker_5e879960489a4784427341d6dfe74d4c.bindTooltip(
+                `<div>
+                     CCAFS SLC-40 highway: 0.58 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_59927a3572916b392fa767364ff50954 = L.marker(
+                [28.56385, -80.57088],
+                {
+}
+            ).addTo(feature_group_f00df07dc2e4bb384146868747e7eae5);
+        
+    
+            var div_icon_62b3768065db1a0c2c79914558326a5a = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;color:#dd8a00;font-weight:bold\"\u003e0.58 km\u003c/div\u003e",
+  "iconSize": [110, 18],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_59927a3572916b392fa767364ff50954.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_59927a3572916b392fa767364ff50954.setIcon(div_icon_62b3768065db1a0c2c79914558326a5a);
+            
+    
+            var poly_line_780bfafb6db24f3a158d9ccf184d93c8 = L.polyline(
+                [[28.57325457, -80.64689529], [28.57307, -80.65553]],
+                {"bubblingMouseEvents": true, "color": "#dd8a00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#dd8a00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f00df07dc2e4bb384146868747e7eae5);
+        
+    
+            poly_line_780bfafb6db24f3a158d9ccf184d93c8.bindTooltip(
+                `<div>
+                     KSC LC-39A to selected highway: 0.84 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_56098a89c817092d936259018cb844cd = L.circleMarker(
+                [28.57307, -80.65553],
+                {"bubblingMouseEvents": true, "color": "#dd8a00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dd8a00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f00df07dc2e4bb384146868747e7eae5);
+        
+    
+            circle_marker_56098a89c817092d936259018cb844cd.bindTooltip(
+                `<div>
+                     KSC LC-39A highway: 0.84 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_85ec1a700b3a34669e08b1961ebaabbb = L.marker(
+                [28.57307, -80.65553],
+                {
+}
+            ).addTo(feature_group_f00df07dc2e4bb384146868747e7eae5);
+        
+    
+            var div_icon_e710d7b94cab373cf717e2fa921f5aa6 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;color:#dd8a00;font-weight:bold\"\u003e0.84 km\u003c/div\u003e",
+  "iconSize": [110, 18],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_85ec1a700b3a34669e08b1961ebaabbb.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_85ec1a700b3a34669e08b1961ebaabbb.setIcon(div_icon_e710d7b94cab373cf717e2fa921f5aa6);
+            
+    
+            var poly_line_a2544b40e779e0556fe52fd03d57bf24 = L.polyline(
+                [[34.63283416, -120.6107455], [34.7048, -120.5694]],
+                {"bubblingMouseEvents": true, "color": "#dd8a00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#dd8a00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f00df07dc2e4bb384146868747e7eae5);
+        
+    
+            poly_line_a2544b40e779e0556fe52fd03d57bf24.bindTooltip(
+                `<div>
+                     VAFB SLC-4E to selected highway: 8.85 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d128c86ce22fab5d54ee7ae815189df2 = L.circleMarker(
+                [34.7048, -120.5694],
+                {"bubblingMouseEvents": true, "color": "#dd8a00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dd8a00", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f00df07dc2e4bb384146868747e7eae5);
+        
+    
+            circle_marker_d128c86ce22fab5d54ee7ae815189df2.bindTooltip(
+                `<div>
+                     VAFB SLC-4E highway: 8.85 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_dc829b8a881accb6f31188a89f1b1527 = L.marker(
+                [34.7048, -120.5694],
+                {
+}
+            ).addTo(feature_group_f00df07dc2e4bb384146868747e7eae5);
+        
+    
+            var div_icon_cd85722444d29c881dbbdd40d693ff23 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;color:#dd8a00;font-weight:bold\"\u003e8.85 km\u003c/div\u003e",
+  "iconSize": [110, 18],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_dc829b8a881accb6f31188a89f1b1527.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_dc829b8a881accb6f31188a89f1b1527.setIcon(div_icon_cd85722444d29c881dbbdd40d693ff23);
+            
+    
+            var feature_group_04f0a95560893bae269fbb1e38318dd8 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_481ba359fd1c31bf06047e67942b501f = L.polyline(
+                [[28.56230197, -80.57735648], [28.10469, -80.64784]],
+                {"bubblingMouseEvents": true, "color": "#536878", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#536878", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_04f0a95560893bae269fbb1e38318dd8);
+        
+    
+            poly_line_481ba359fd1c31bf06047e67942b501f.bindTooltip(
+                `<div>
+                     CCAFS LC-40 to selected city: 51.37 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3fc791caa252dd702940d64b1323edf1 = L.circleMarker(
+                [28.10469, -80.64784],
+                {"bubblingMouseEvents": true, "color": "#536878", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#536878", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04f0a95560893bae269fbb1e38318dd8);
+        
+    
+            circle_marker_3fc791caa252dd702940d64b1323edf1.bindTooltip(
+                `<div>
+                     CCAFS LC-40 city: 51.37 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6e776e8edd5574faa1ac60fce0348455 = L.marker(
+                [28.10469, -80.64784],
+                {
+}
+            ).addTo(feature_group_04f0a95560893bae269fbb1e38318dd8);
+        
+    
+            var div_icon_e61ed1c58801ee7890f3163e7a5d9b75 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;color:#536878;font-weight:bold\"\u003e51.37 km\u003c/div\u003e",
+  "iconSize": [110, 18],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_6e776e8edd5574faa1ac60fce0348455.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6e776e8edd5574faa1ac60fce0348455.setIcon(div_icon_e61ed1c58801ee7890f3163e7a5d9b75);
+            
+    
+            var poly_line_c0139a47abfcff473f92d2f5cce6ff8f = L.polyline(
+                [[28.56319718, -80.57682003], [28.10469, -80.64784]],
+                {"bubblingMouseEvents": true, "color": "#536878", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#536878", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_04f0a95560893bae269fbb1e38318dd8);
+        
+    
+            poly_line_c0139a47abfcff473f92d2f5cce6ff8f.bindTooltip(
+                `<div>
+                     CCAFS SLC-40 to selected city: 51.47 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d83a430d27642321a1bf0de3f806d9d9 = L.circleMarker(
+                [28.10469, -80.64784],
+                {"bubblingMouseEvents": true, "color": "#536878", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#536878", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04f0a95560893bae269fbb1e38318dd8);
+        
+    
+            circle_marker_d83a430d27642321a1bf0de3f806d9d9.bindTooltip(
+                `<div>
+                     CCAFS SLC-40 city: 51.47 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d4f0568272a0f5124ea34deb4710036a = L.marker(
+                [28.10469, -80.64784],
+                {
+}
+            ).addTo(feature_group_04f0a95560893bae269fbb1e38318dd8);
+        
+    
+            var div_icon_4df7a5d749b7bfec062567398d05552d = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;color:#536878;font-weight:bold\"\u003e51.47 km\u003c/div\u003e",
+  "iconSize": [110, 18],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_d4f0568272a0f5124ea34deb4710036a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d4f0568272a0f5124ea34deb4710036a.setIcon(div_icon_4df7a5d749b7bfec062567398d05552d);
+            
+    
+            var poly_line_cd088dfa280f07097a21da2d16f2c14a = L.polyline(
+                [[28.57325457, -80.64689529], [28.10469, -80.64784]],
+                {"bubblingMouseEvents": true, "color": "#536878", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#536878", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_04f0a95560893bae269fbb1e38318dd8);
+        
+    
+            poly_line_cd088dfa280f07097a21da2d16f2c14a.bindTooltip(
+                `<div>
+                     KSC LC-39A to selected city: 52.12 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c67cc9ee436beeccc612853a29197995 = L.circleMarker(
+                [28.10469, -80.64784],
+                {"bubblingMouseEvents": true, "color": "#536878", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#536878", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04f0a95560893bae269fbb1e38318dd8);
+        
+    
+            circle_marker_c67cc9ee436beeccc612853a29197995.bindTooltip(
+                `<div>
+                     KSC LC-39A city: 52.12 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d3becafb53ce2c3c3bfe09b66a30b05a = L.marker(
+                [28.10469, -80.64784],
+                {
+}
+            ).addTo(feature_group_04f0a95560893bae269fbb1e38318dd8);
+        
+    
+            var div_icon_4895a1477753da548940b847ad0e288c = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;color:#536878;font-weight:bold\"\u003e52.12 km\u003c/div\u003e",
+  "iconSize": [110, 18],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_d3becafb53ce2c3c3bfe09b66a30b05a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d3becafb53ce2c3c3bfe09b66a30b05a.setIcon(div_icon_4895a1477753da548940b847ad0e288c);
+            
+    
+            var poly_line_0e1f84d0ea1a1e90b1de09deab201887 = L.polyline(
+                [[34.63283416, -120.6107455], [34.64253, -120.47331]],
+                {"bubblingMouseEvents": true, "color": "#536878", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#536878", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_04f0a95560893bae269fbb1e38318dd8);
+        
+    
+            poly_line_0e1f84d0ea1a1e90b1de09deab201887.bindTooltip(
+                `<div>
+                     VAFB SLC-4E to selected city: 12.62 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_66495d941b7ef70f62a5ecfad4ea5a74 = L.circleMarker(
+                [34.64253, -120.47331],
+                {"bubblingMouseEvents": true, "color": "#536878", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#536878", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_04f0a95560893bae269fbb1e38318dd8);
+        
+    
+            circle_marker_66495d941b7ef70f62a5ecfad4ea5a74.bindTooltip(
+                `<div>
+                     VAFB SLC-4E city: 12.62 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_ff8bd25fc1ab7d1ca49cef10961d1a91 = L.marker(
+                [34.64253, -120.47331],
+                {
+}
+            ).addTo(feature_group_04f0a95560893bae269fbb1e38318dd8);
+        
+    
+            var div_icon_0ed6b79516e9e7970fada2e49539619e = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:10px;color:#536878;font-weight:bold\"\u003e12.62 km\u003c/div\u003e",
+  "iconSize": [110, 18],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                {
+                    const element = marker_ff8bd25fc1ab7d1ca49cef10961d1a91.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ff8bd25fc1ab7d1ca49cef10961d1a91.setIcon(div_icon_0ed6b79516e9e7970fada2e49539619e);
+            
+    
+            var mouse_position_26dd32421bddcb299b351f6cf1209103 = new L.Control.MousePosition(
+                {
+  "position": "topright",
+  "separator": " | ",
+  "emptyString": "Unavailable",
+  "lngFirst": false,
+  "numDigits": 5,
+  "prefix": "Lat / Long:",
+}
+            );
+            mouse_position_26dd32421bddcb299b351f6cf1209103.options["latFormatter"] =
+                undefined;
+            mouse_position_26dd32421bddcb299b351f6cf1209103.options["lngFormatter"] =
+                undefined;
+            map_0915cc7a9f3ae05eb1fb4b31015af592.addControl(mouse_position_26dd32421bddcb299b351f6cf1209103);
+        
+    
+            var layer_control_85ddfec64100b622d60cf010850861bd_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_5edc82ea4be934510f06ba985cf0532d,
+                },
+                overlays :  {
+                    "Launch pads" : feature_group_8909d069225f37c0a46432d3cc2e7747,
+                    "Launch records: green success / red failure" : feature_group_f457f5d18353ee06940cc7854d2fdba5,
+                    "Selected coastline points and distances" : feature_group_f0e8a773f626cb37d559ee58cb7d91f7,
+                    "Selected railway points and distances" : feature_group_3282f1c8384ae2eaee037fb6fb40fd32,
+                    "Selected highway points and distances" : feature_group_f00df07dc2e4bb384146868747e7eae5,
+                    "Selected city points and distances" : feature_group_04f0a95560893bae269fbb1e38318dd8,
+                },
+            };
+            let layer_control_85ddfec64100b622d60cf010850861bd = L.control.layers(
+                layer_control_85ddfec64100b622d60cf010850861bd_layers.base_layers,
+                layer_control_85ddfec64100b622d60cf010850861bd_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_0915cc7a9f3ae05eb1fb4b31015af592);
+
+        
+</script>
+</html>

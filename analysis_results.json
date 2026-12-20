@@ -1,0 +1,374 @@
+{
+  "n_launches": 90,
+  "date_start": "2010-06-04",
+  "date_end": "2020-11-05",
+  "landing_successes": 60,
+  "landing_rate": 0.6666666666666666,
+  "launch_sites": 3,
+  "payload_median_kg": 4701.5,
+  "payload_max_kg": 15600.0,
+  "sql": {
+    "site_counts": [
+      {
+        "LaunchSite": "CCAFS SLC 40",
+        "launches": 55
+      },
+      {
+        "LaunchSite": "KSC LC 39A",
+        "launches": 22
+      },
+      {
+        "LaunchSite": "VAFB SLC 4E",
+        "launches": 13
+      }
+    ],
+    "site_success": [
+      {
+        "LaunchSite": "KSC LC 39A",
+        "launches": 22,
+        "successful_landings": 17,
+        "success_pct": 77.3
+      },
+      {
+        "LaunchSite": "VAFB SLC 4E",
+        "launches": 13,
+        "successful_landings": 10,
+        "success_pct": 76.9
+      },
+      {
+        "LaunchSite": "CCAFS SLC 40",
+        "launches": 55,
+        "successful_landings": 33,
+        "success_pct": 60.0
+      }
+    ],
+    "orbit_success": [
+      {
+        "Orbit": "SSO",
+        "launches": 5,
+        "success_pct": 100.0
+      },
+      {
+        "Orbit": "VLEO",
+        "launches": 14,
+        "success_pct": 85.7
+      },
+      {
+        "Orbit": "LEO",
+        "launches": 7,
+        "success_pct": 71.4
+      },
+      {
+        "Orbit": "PO",
+        "launches": 9,
+        "success_pct": 66.7
+      },
+      {
+        "Orbit": "MEO",
+        "launches": 3,
+        "success_pct": 66.7
+      },
+      {
+        "Orbit": "ISS",
+        "launches": 21,
+        "success_pct": 61.9
+      },
+      {
+        "Orbit": "GTO",
+        "launches": 27,
+        "success_pct": 51.9
+      }
+    ],
+    "yearly": [
+      {
+        "year": "2010",
+        "launches": 1,
+        "successful_landings": 0,
+        "success_pct": 0.0
+      },
+      {
+        "year": "2012",
+        "launches": 1,
+        "successful_landings": 0,
+        "success_pct": 0.0
+      },
+      {
+        "year": "2013",
+        "launches": 3,
+        "successful_landings": 0,
+        "success_pct": 0.0
+      },
+      {
+        "year": "2014",
+        "launches": 6,
+        "successful_landings": 2,
+        "success_pct": 33.3
+      },
+      {
+        "year": "2015",
+        "launches": 6,
+        "successful_landings": 2,
+        "success_pct": 33.3
+      },
+      {
+        "year": "2016",
+        "launches": 8,
+        "successful_landings": 5,
+        "success_pct": 62.5
+      },
+      {
+        "year": "2017",
+        "launches": 18,
+        "successful_landings": 15,
+        "success_pct": 83.3
+      },
+      {
+        "year": "2018",
+        "launches": 18,
+        "successful_landings": 11,
+        "success_pct": 61.1
+      },
+      {
+        "year": "2019",
+        "launches": 10,
+        "successful_landings": 9,
+        "success_pct": 90.0
+      },
+      {
+        "year": "2020",
+        "launches": 19,
+        "successful_landings": 16,
+        "success_pct": 84.2
+      }
+    ],
+    "heavy_payload": [
+      {
+        "FlightNumber": 69,
+        "Date": "2019-11-11 00:00:00",
+        "LaunchSite": "CCAFS SLC 40",
+        "Orbit": "VLEO",
+        "PayloadMass": 15600.0,
+        "Class": 1
+      },
+      {
+        "FlightNumber": 74,
+        "Date": "2020-01-29 00:00:00",
+        "LaunchSite": "CCAFS SLC 40",
+        "Orbit": "VLEO",
+        "PayloadMass": 15600.0,
+        "Class": 1
+      },
+      {
+        "FlightNumber": 77,
+        "Date": "2020-03-18 00:00:00",
+        "LaunchSite": "KSC LC 39A",
+        "Orbit": "VLEO",
+        "PayloadMass": 15600.0,
+        "Class": 0
+      },
+      {
+        "FlightNumber": 72,
+        "Date": "2020-01-07 00:00:00",
+        "LaunchSite": "CCAFS SLC 40",
+        "Orbit": "VLEO",
+        "PayloadMass": 15400.0,
+        "Class": 1
+      },
+      {
+        "FlightNumber": 75,
+        "Date": "2020-02-17 00:00:00",
+        "LaunchSite": "CCAFS SLC 40",
+        "Orbit": "VLEO",
+        "PayloadMass": 15400.0,
+        "Class": 0
+      }
+    ]
+  },
+  "model_scores": [
+    {
+      "model": "Logistic regression",
+      "cv_accuracy": 0.8638095238095239,
+      "test_accuracy": 0.7777777777777778,
+      "precision": 0.7857142857142857,
+      "recall": 0.9166666666666666,
+      "f1": 0.8461538461538461,
+      "best_params": {
+        "model__C": 0.1
+      },
+      "confusion_matrix": [
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          11
+        ]
+      ]
+    },
+    {
+      "model": "SVM",
+      "cv_accuracy": 0.8228571428571427,
+      "test_accuracy": 0.7777777777777778,
+      "precision": 0.7857142857142857,
+      "recall": 0.9166666666666666,
+      "f1": 0.8461538461538461,
+      "best_params": {
+        "model__C": 0.1,
+        "model__gamma": "scale",
+        "model__kernel": "linear"
+      },
+      "confusion_matrix": [
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          11
+        ]
+      ]
+    },
+    {
+      "model": "Decision tree",
+      "cv_accuracy": 0.8914285714285715,
+      "test_accuracy": 0.7777777777777778,
+      "precision": 0.9,
+      "recall": 0.75,
+      "f1": 0.8181818181818182,
+      "best_params": {
+        "model__criterion": "entropy",
+        "model__max_depth": 8,
+        "model__min_samples_leaf": 1
+      },
+      "confusion_matrix": [
+        [
+          5,
+          1
+        ],
+        [
+          3,
+          9
+        ]
+      ]
+    },
+    {
+      "model": "KNN",
+      "cv_accuracy": 0.8057142857142857,
+      "test_accuracy": 0.6666666666666666,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "best_params": {
+        "model__n_neighbors": 9,
+        "model__weights": "uniform"
+      },
+      "confusion_matrix": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          12
+        ]
+      ]
+    }
+  ],
+  "best_model": "Logistic regression",
+  "best_confusion_matrix": [
+    [
+      3,
+      3
+    ],
+    [
+      1,
+      11
+    ]
+  ],
+  "features": [
+    "FlightNumber",
+    "PayloadMass",
+    "Flights",
+    "Block",
+    "ReusedCount",
+    "Orbit_ES-L1",
+    "Orbit_GEO",
+    "Orbit_GTO",
+    "Orbit_HEO",
+    "Orbit_ISS",
+    "Orbit_LEO",
+    "Orbit_MEO",
+    "Orbit_PO",
+    "Orbit_SO",
+    "Orbit_SSO",
+    "Orbit_VLEO",
+    "LaunchSite_CCAFS SLC 40",
+    "LaunchSite_KSC LC 39A",
+    "LaunchSite_VAFB SLC 4E",
+    "LandingPad_5e9e3032383ecb267a34e7c7",
+    "LandingPad_5e9e3032383ecb554034e7c9",
+    "LandingPad_5e9e3032383ecb6bb234e7ca",
+    "LandingPad_5e9e3032383ecb761634e7cb",
+    "LandingPad_5e9e3033383ecbb9e534e7cc",
+    "Serial_B0003",
+    "Serial_B0005",
+    "Serial_B0007",
+    "Serial_B1003",
+    "Serial_B1004",
+    "Serial_B1005",
+    "Serial_B1006",
+    "Serial_B1007",
+    "Serial_B1008",
+    "Serial_B1010",
+    "Serial_B1011",
+    "Serial_B1012",
+    "Serial_B1013",
+    "Serial_B1015",
+    "Serial_B1016",
+    "Serial_B1017",
+    "Serial_B1018",
+    "Serial_B1019",
+    "Serial_B1020",
+    "Serial_B1021",
+    "Serial_B1022",
+    "Serial_B1023",
+    "Serial_B1025",
+    "Serial_B1026",
+    "Serial_B1028",
+    "Serial_B1029",
+    "Serial_B1030",
+    "Serial_B1031",
+    "Serial_B1032",
+    "Serial_B1034",
+    "Serial_B1035",
+    "Serial_B1036",
+    "Serial_B1037",
+    "Serial_B1038",
+    "Serial_B1039",
+    "Serial_B1040",
+    "Serial_B1041",
+    "Serial_B1042",
+    "Serial_B1043",
+    "Serial_B1044",
+    "Serial_B1045",
+    "Serial_B1046",
+    "Serial_B1047",
+    "Serial_B1048",
+    "Serial_B1049",
+    "Serial_B1050",
+    "Serial_B1051",
+    "Serial_B1054",
+    "Serial_B1056",
+    "Serial_B1058",
+    "Serial_B1059",
+    "Serial_B1060",
+    "Serial_B1062",
+    "GridFins_False",
+    "GridFins_True",
+    "Reused_False",
+    "Reused_True",
+    "Legs_False",
+    "Legs_True"
+  ]
+}
